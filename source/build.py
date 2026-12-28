@@ -26,6 +26,28 @@ P = dict(
  flag='<path d="M5 21V4h14l-3 4 3 4H5M12 4v8M5 8h11"/>',
  car='<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17" r="1.7"/><circle cx="16" cy="17" r="1.7"/>',
  bag='<path d="M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0"/>',
+ tower='<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M10 12l1.500 1.500L14.500 10"/>',
+ box='<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
+ store='<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-5h6v5"/>',
+ call='<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
+ cross='<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>',
+ mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ people='<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/>',
+ ticket='<path d="M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3zM14 7v2M14 11v2M14 15v2"/>',
+ brief='<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V4h6v3M3 12.500h18"/>',
+ book='<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>',
+ clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
+ pulse='<path d="M2 12h5l3-8 4 16 3-8h5"/>',
+ star='<path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z"/>',
+ plug='<path d="M8 3v5M16 3v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v3"/>',
+ pin='<path d="M12 21c-5-5.500-7-8.500-7-11.500a7 7 0 0 1 14 0c0 3-2 6-7 11.500z"/><circle cx="12" cy="9.500" r="2.500"/>',
+ home='<path d="M3 11l9-8 9 8M5.500 9.500V20h13V9.500M12 11.500v5M9.500 14h5"/>',
+ wave='<path d="M3 10v4M7 7v10M11 3v18M15 7v10M19 10v4"/>',
+ building='<path d="M5 21V3h9v18M14 9h5v12M3 21h18M8.500 7h2M8.500 11h2M8.500 15h2"/>',
+ search='<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>',
+ keys='<path d="M6 5h.01M12 5h.01M18 5h.01M6 11h.01M12 11h.01M18 11h.01M6 17h.01M12 17h.01M18 17h.01" stroke-width="4"/>',
+ quote='<path d="M4 13h5v5H4zM4 13c0-4 1.500-6 4-7M14 13h5v5h-5zM14 13c0-4 1.500-6 4-7"/>',
+ vr='<path d="M3 7h18v10h-6l-3-3-3 3H3z"/>',
  leaf='<path d="M5 19C5 9 11 5 20 4c0 10-5 15-13 14M5 21c1-5 4-8 9-10"/>',
  mail='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',
  phone='<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 5h2"/>')
@@ -47,8 +69,8 @@ page('index', 'Nouman Gul Junejo, iOS and web developer', 'Nouman Gul Junejo bui
 <h1 id="name" aria-label="Nouman Gul"><span aria-hidden="true">Nouman</span><span aria-hidden="true">Gul</span></h1>
 <p class="lead">I build iPhone apps and websites. Over ten years in iOS, including health and government apps used across the UAE.</p>
 <div class="btns"><a class="btn" href="contact.html">Start a project</a><a class="btn line" href="apps.html">See the apps</a></div></div>
-<div class="phone"><div class="screen" id="screen"><div class="isle"></div><div class="bar" aria-hidden="true"><span id="clock">9:41</span><span>5G</span></div><div class="grid" id="grid"></div><p class="hint">Tap an app I worked on</p><div class="dock" id="dock"></div><div class="app" id="app" role="region" aria-live="polite" aria-label="App details" hidden></div></div></div>
-</div></div><script type="application/json" id="icons">''' + json.dumps(P) + '''</script>
+<div class="phone"><div class="screen" id="screen"><div class="isle"></div><div class="bar" aria-hidden="true"><span id="clock">9:41</span><span>5G</span></div><div class="pager" id="pager" role="group" aria-label="My apps, swipe for more"></div><p class="hint">Swipe to see all __N__ apps</p><div class="dots" id="dots"></div><div class="dock" id="dock"></div><div class="app" id="app" role="region" aria-live="polite" aria-label="App details" hidden></div></div></div>
+</div></div><script type="application/json" id="icons">''' + json.dumps(P) + '''</script><script type="application/json" id="projects">__PROJECTS__</script>
 <a class="band" style="--c:#0a6e7a" href="app-dha.html"><div class="big">DHA</div><div><p>The Dubai Health Authority app. I led the iOS revamp.</p><p>Read the project</p></div></a>
 <a class="band" style="--c:#8a5b00" href="app-thahabi.html"><div class="big">Thahabi</div><div><p>A marketplace for gold and jewellery, on the App Store.</p><p>Read the project</p></div></a>
 <a class="band" style="--c:#4b1022" href="web-jadeed-dawaa.html"><div class="big">Jadeed Dawaa</div><div><p>An online herbal store in English and Urdu, with its own admin panel.</p><p>Read the project</p></div></a>
@@ -98,6 +120,25 @@ apps = [
  ('iDialer', 'Custom dial pads', '', 'tools'),
  ('Infi Quotes', 'Quotations from great thinkers', '', 'tools'),
  ('Universal VR Player', '360 degree video', '', 'tools')]
+# The phone on the home page: name, label under the icon, colour, icon. In swipe order, 16 to a screen.
+PHONE = [
+ ('DHA', 'DHA', '#0a6e7a', 'heart'), ('My TRA', 'My TRA', '#4632c8', 'signal'), ('COVID-19 UAE', 'COVID-19', '#b5301a', 'shield'), ('Thahabi', 'Thahabi', '#8a5b00', 'gem'),
+ ('Zabehaty', 'Zabehaty', '#1d6b3a', 'lamb'), ('Cargoo', 'Cargoo', '#123a7a', 'truck'), ('iPowerUp', 'iPowerUp', '#7a5200', 'power'), ('Privé', 'Privé', '#33407a', 'jeans'),
+ ('Virtual Doctor', 'Doctor', '#1d5fbf', 'video'), ('Pillway', 'Pillway', '#a3206a', 'pill'), ('Cloudamart', 'Cloudamart', '#0c6b45', 'cart'), ('Link Vet', 'Link Vet', '#7a3f12', 'paw'),
+ ('Minivnt', 'Minivnt', '#6a2a9c', 'cal'), ('Hearsay Pro', 'Hearsay', '#260a20', 'mic'), ('RaceMapps', 'RaceMapps', '#a1261f', 'flag'), ('Cloud Driver', 'Driver', '#22566e', 'car'),
+ ('UAE TRA', 'UAE TRA', '#2b4bb8', 'tower'), ('Hearsay Assist', 'H. Assist', '#5a2350', 'chat'), ('Cloudamart Agent', 'CM Agent', '#0b5a5e', 'box'), ('Cloudamart Vendor', 'CM Vendor', '#3f6212', 'store'),
+ ('VetCare Hotline', 'VetCare', '#9a3412', 'call'), ('Vets Plus More', 'Vets Plus', '#8f1d4f', 'cross'), ('Free Agents Only', 'Free Agents', '#1e4e8c', 'people'), ('Haycoo', 'Haycoo', '#7c2d8f', 'ticket'),
+ ('GoodJob', 'GoodJob', '#14532d', 'brief'), ('2ULearn', '2ULearn', '#b02a1c', 'book'), ('aGO', 'aGO', '#166534', 'plug'), ('Collegic Nav', 'Collegic', '#3b3fae', 'pin'),
+ ('Clinic On Wheels', 'Clinic', '#0a6478', 'home'), ('Operty', 'Operty', '#5b4a12', 'building'), ('5 Minutes Neurology', '5 Minutes', '#5b21b6', 'clock'), ('Neurology Essentials', 'Neurology', '#831843', 'pulse'),
+ ('Empowered', 'Empowered', '#9c4a00', 'star'), ('Hearing Test', 'Hearing', '#0f5f8a', 'wave'), ('CallToSearch', 'CallSearch', '#374151', 'search'), ('iDialer', 'iDialer', '#1f6f4a', 'keys'),
+ ('Infi Quotes', 'Infi Quotes', '#6b2f2f', 'quote'), ('Universal VR Player', 'VR Player', '#2e2a6b', 'vr')]
+ROLE = {'DHA': 'Lead iOS developer', 'My TRA': 'Team lead', 'Thahabi': 'Lead iOS developer', 'COVID-19 UAE': 'Built in one week'}
+by = {a[0]: a for a in apps}
+assert sorted(by) == sorted(x[0] for x in PHONE), 'the phone and the Apps page list different apps'
+def tile(n, short, colour, icon):
+    a = by[n]; meta = ', '.join(x for x in (ROLE.get(n), a[2]) if x)
+    return [short, 'Dubai Health Authority' if n == 'DHA' else n, colour, meta, a[1] + '.', icon] + ([a[4] + '.html', 'Read the project'] if len(a) > 4 else [])
+pages['index']['body'] = pages['index']['body'].replace('__PROJECTS__', json.dumps([tile(*x) for x in PHONE])).replace('__N__', str(len(apps)))
 cats = [('all', 'All'), ('health', 'Health'), ('gov', 'Government'), ('shop', 'Shopping'), ('social', 'Events and social'), ('travel', 'Travel and delivery'), ('pets', 'Pets'), ('learn', 'Learning'), ('tools', 'Tools')]
 rows = ''.join(f'<li data-c="{a[3]}"><h2>' + (f'<a href="{a[4]}.html">{a[0]}</a>' if len(a) > 4 else a[0]) + f'</h2><p>{a[1]}</p><p class="y">{a[2]}</p></li>' for a in apps)
 btns = ''.join(f'<button type="button" data-f="{a}" aria-pressed="{"true" if a == "all" else "false"}">{b}</button>' for a, b in cats)
@@ -203,6 +244,9 @@ B = 'https://noumangul.tech/'
 LD = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Nouman Gul Junejo", "jobTitle": "iOS and web developer", "url": B, "address": {"@type": "PostalAddress", "addressLocality": "Abu Dhabi", "addressCountry": "AE"}, "sameAs": ["https://www.linkedin.com/in/noumanguljunejo/", "https://github.com/Nomi-ngj"]})
 def url(s): return B + ('' if s == 'index' else s + '.html')
 e = html.escape
+# A version in the address makes browsers fetch these again whenever they change
+import hashlib
+def ver(f): return f + '?v=' + hashlib.sha1(open(f'{out}/{f}', 'rb').read()).hexdigest()[:8]
 for s, p in pages.items():
     lost = s == '404'
     open(f'{out}/{s}.html', 'w').write(f'''<!DOCTYPE html>
@@ -211,12 +255,12 @@ for s, p in pages.items():
 {'<meta name="robots" content="noindex">' if lost else f'<link rel="canonical" href="{url(s)}">'}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{e(p["desc"])}"><meta property="og:url" content="{url(s)}"><meta property="og:image" content="{B}images/share.jpg"><meta name="twitter:card" content="summary_large_image">
 {ICON}
-<link rel="stylesheet" href="site.css">{f'<script type="application/ld+json">{LD}</script>' if s == "index" else ''}</head>
+<link rel="stylesheet" href="{ver("site.css")}">{f'<script type="application/ld+json">{LD}</script>' if s == "index" else ''}</head>
 <body class="{p["cls"]}"><a class="skip" href="#main">Skip to content</a>
 {top(p["nav"])}
 <main id="main">{p["body"]}</main>
 {foot(s)}
-<script src="site.js"></script></body></html>
+<script src="{ver("site.js")}"></script></body></html>
 ''')
 open(out + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{url(s)}</loc></url>' for s in pages if s != '404') + '</urlset>\n')
 open(out + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n')
