@@ -1,6 +1,22 @@
 {
 const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+/* Light and dark. The head script picks the mode before the page draws; the switch pours the other one over the site */
+const root=document.documentElement,sw=$('mode');
+const set=(m,keep)=>{root.dataset.mode=m;sw.setAttribute('aria-checked',m==='dark');if(keep)try{localStorage.setItem('mode',m)}catch{}};
+set(root.dataset.mode==='dark'?'dark':'light');
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{let s;try{s=localStorage.getItem('mode')}catch{}if(!s)set(e.matches?'dark':'light')});
+sw.addEventListener('click',()=>{const next=root.dataset.mode==='dark'?'light':'dark';
+ if(calm||!document.startViewTransition){set(next,1);return}
+ const b=sw.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,W=innerWidth,H=innerHeight,far=Math.hypot(Math.max(x,W-x),Math.max(y,H-y));
+ /* A blob with a rippling edge: small at the switch, calm and larger than the window at the end */
+ const F=30,N=96,frames=Array.from({length:F+1},(_,f)=>{const t=f/F,r=far*1.12*(t*t*(3-2*t)*.75+t*.25),amp=.17*Math.sin(Math.PI*Math.min(1,t*1.08))*(1-t*.55);
+  return 'polygon('+Array.from({length:N},(_,i)=>{const a=i/N*Math.PI*2,w=r*(1+amp*(Math.sin(a*5+t*7)*.5+Math.sin(a*9-t*9)*.28+Math.sin(a*3+t*4)*.4));return `${(x+Math.cos(a)*w).toFixed(1)}px ${(y+Math.sin(a)*w).toFixed(1)}px`}).join()+')'});
+ root.classList.add('flow');
+ const v=document.startViewTransition(()=>set(next,1));
+ v.ready.then(()=>root.animate({clipPath:frames},{duration:1100,easing:'linear',fill:'both',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+ v.finished.finally(()=>root.classList.remove('flow'))});
+
 /* Home: the phone */
 if($('pager')){
 const P=JSON.parse($('icons').textContent), R='Read the project';

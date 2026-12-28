@@ -125,7 +125,7 @@ PHONE = [
  ('DHA', 'DHA', '#0a6e7a', 'heart'), ('My TRA', 'My TRA', '#4632c8', 'signal'), ('COVID-19 UAE', 'COVID-19', '#b5301a', 'shield'), ('Thahabi', 'Thahabi', '#8a5b00', 'gem'),
  ('Zabehaty', 'Zabehaty', '#1d6b3a', 'lamb'), ('Cargoo', 'Cargoo', '#123a7a', 'truck'), ('iPowerUp', 'iPowerUp', '#7a5200', 'power'), ('Privé', 'Privé', '#33407a', 'jeans'),
  ('Virtual Doctor', 'Doctor', '#1d5fbf', 'video'), ('Pillway', 'Pillway', '#a3206a', 'pill'), ('Cloudamart', 'Cloudamart', '#0c6b45', 'cart'), ('Link Vet', 'Link Vet', '#7a3f12', 'paw'),
- ('Minivnt', 'Minivnt', '#6a2a9c', 'cal'), ('Hearsay Pro', 'Hearsay', '#260a20', 'mic'), ('RaceMapps', 'RaceMapps', '#a1261f', 'flag'), ('Cloud Driver', 'Driver', '#22566e', 'car'),
+ ('Minivnt', 'Minivnt', '#6a2a9c', 'cal'), ('Hearsay Pro', 'Hearsay', '#6d3b9e', 'mic'), ('RaceMapps', 'RaceMapps', '#a1261f', 'flag'), ('Cloud Driver', 'Driver', '#22566e', 'car'),
  ('UAE TRA', 'UAE TRA', '#2b4bb8', 'tower'), ('Hearsay Assist', 'H. Assist', '#5a2350', 'chat'), ('Cloudamart Agent', 'CM Agent', '#0b5a5e', 'box'), ('Cloudamart Vendor', 'CM Vendor', '#3f6212', 'store'),
  ('VetCare Hotline', 'VetCare', '#9a3412', 'call'), ('Vets Plus More', 'Vets Plus', '#8f1d4f', 'cross'), ('Free Agents Only', 'Free Agents', '#1e4e8c', 'people'), ('Haycoo', 'Haycoo', '#7c2d8f', 'ticket'),
  ('GoodJob', 'GoodJob', '#14532d', 'brief'), ('2ULearn', '2ULearn', '#b02a1c', 'book'), ('aGO', 'aGO', '#166534', 'plug'), ('Collegic Nav', 'Collegic', '#3b3fae', 'pin'),
@@ -235,7 +235,10 @@ page('404', 'Page not found', 'This page does not exist.', 'sun', '<div class="o
 
 # ---------- Frame around every page
 NAV = [('apps', 'Apps'), ('websites', 'Websites'), ('services', 'Services'), ('about', 'About'), ('contact', 'Contact')]
-def top(n): return '<header class="top"><a href="index.html">Nouman Gul</a><nav aria-label="Main">' + ''.join(f'<a href="{s}.html"{" aria-current=page" if s == n else ""}>{t}</a>' for s, t in NAV) + '</nav></header>'
+SWITCH = '<button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon"><rect x="-6" y="-6" width="36" height="36" fill="#fff" stroke="none"/><circle class="bite" cx="15.2" cy="9" r="5.6" fill="#000" stroke="none"/></mask><g class="ray"><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4.2 4.2l1.400 1.400M18.400 18.400l1.400 1.400M4.200 19.800l1.400-1.400M18.400 5.600l1.400-1.400"/></g><circle class="disc" cx="12" cy="12" r="6.500" stroke="none" mask="url(#moon)"/></svg></button>'
+# Runs in the head, before anything is drawn, so a dark page never flashes light
+EARLY = "<script>{let m;try{m=localStorage.getItem('mode')}catch{}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>"
+def top(n): return '<header class="top"><a href="index.html">Nouman Gul</a><nav aria-label="Main">' + ''.join(f'<a href="{s}.html"{" aria-current=page" if s == n else ""}>{t}</a>' for s, t in NAV) + '</nav>' + SWITCH + '</header>'
 def foot(n):
     call = '' if n == 'contact' else '<div class="call"><div class="big">Have something to build?</div><a class="btn w" href="contact.html">Contact me</a></div>'
     return f'<footer class="foot"><div class="in">{call}<div class="low"><span>Nouman Gul Junejo, Abu Dhabi</span><nav aria-label="Footer">' + ''.join(f'<a href="{s}.html">{t}</a>' for s, t in NAV) + '<a href="https://www.linkedin.com/in/noumanguljunejo/">LinkedIn</a><a href="https://github.com/Nomi-ngj">GitHub</a></nav></div></div></footer>'
@@ -254,7 +257,7 @@ for s, p in pages.items():
 <meta name="description" content="{e(p["desc"])}">
 {'<meta name="robots" content="noindex">' if lost else f'<link rel="canonical" href="{url(s)}">'}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{e(p["desc"])}"><meta property="og:url" content="{url(s)}"><meta property="og:image" content="{B}images/share.jpg"><meta name="twitter:card" content="summary_large_image">
-{ICON}
+{ICON}{EARLY}
 <link rel="stylesheet" href="{ver("site.css")}">{f'<script type="application/ld+json">{LD}</script>' if s == "index" else ''}</head>
 <body class="{p["cls"]}"><a class="skip" href="#main">Skip to content</a>
 {top(p["nav"])}
@@ -269,7 +272,7 @@ open(out + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {B}site
 if len(sys.argv) > 2:
     def hsh(t): return re.sub(r'href="([a-z0-9-]+)\.html"', lambda m: 'href="#' + ('home' if m[1] == 'index' else m[1]) + '"', t)
     mains = ''.join(f'<div class="pg" id="p-{s}" data-cls="{p["cls"]}" data-nav="{p["nav"] or ""}" hidden>{hsh(p["body"])}</div>' for s, p in pages.items() if s != '404')
-    open(sys.argv[2], 'w').write('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Nouman Gul Junejo, iOS and web developer</title><meta name="claude:search" content="Multi-page portfolio website of Nouman Gul Junejo, an iOS and web developer in Abu Dhabi. Visitors open pages for apps, websites, services, about and contact, tap apps on an iPhone and filter an app list. Bold flat colours with stretching lettering."><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="site.css"><style>.pg[hidden]{display:none}body[data-p=contact] .call{display:none}</style></head><body class="coral">' + hsh(top(None)) + '<main>' + mains + '</main>' + hsh(foot('index')) + '''
+    open(sys.argv[2], 'w').write('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Nouman Gul Junejo, iOS and web developer</title><meta name="claude:search" content="Multi-page portfolio website of Nouman Gul Junejo, an iOS and web developer in Abu Dhabi. Visitors open pages for apps, websites, services, about and contact, tap apps on an iPhone and filter an app list. Bold flat colours with stretching lettering."><meta name="viewport" content="width=device-width,initial-scale=1">' + EARLY + '<link rel="stylesheet" href="site.css"><style>.pg[hidden]{display:none}body[data-p=contact] .call{display:none}</style></head><body class="coral">' + hsh(top(None)) + '<main>' + mains + '</main>' + hsh(foot('index')) + '''
 <script>window.PREVIEW=true;{let ready=false;const show=()=>{const k=location.hash.slice(1),p=document.getElementById('p-'+(k&&k!=='home'?k:'index'))||document.getElementById('p-index');
 const go=()=>{for(const x of document.querySelectorAll('.pg'))x.hidden=x!==p;document.body.className=p.dataset.cls;document.body.dataset.p=p.id.slice(2);for(const a of document.querySelectorAll('.top nav a'))if(a.getAttribute('href')==='#'+p.dataset.nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');scrollTo(0,0);dispatchEvent(new Event('resize'))};
 if(document.startViewTransition&&ready)document.startViewTransition(go);else go();ready=true};addEventListener('hashchange',show);show()}</script>
