@@ -10,6 +10,10 @@ const apps=[
  ['My TRA','My TRA','#4632c8','Team lead, 2021 to 2023','UAE telecom services in Arabic and English, with UAE Pass sign-in.','signal','app-my-tra.html',R],
  ['COVID-19','COVID-19 UAE','#b5301a','Ministry of Health UAE, 2021 to 2023','Contact tracing over Bluetooth. Built in one week.','shield','app-covid-19-uae.html',R],
  ['Thahabi','Thahabi','#8a5b00','Lead iOS developer, 2024 to today','Buy and sell gold and jewellery.','gem','app-thahabi.html',R],
+ ['Zabehaty','Zabehaty','#1d6b3a','Oasis Livestock, 2026','Order fresh meat and livestock, choose the cut and get it delivered.','lamb','app-zabehaty.html',R],
+ ['Cargoo','Cargoo','#123a7a','2026','Book a vehicle, send goods and track them to the door.','truck','app-cargoo.html',R],
+ ['iPowerUp','iPowerUp','#7a5200','2026','Controls a solar charging phone case over Bluetooth.','power','app-ipowerup.html',R],
+ ['Priv\u00e9','Priv\u00e9','#33407a','2021 to 2022','A brand app for a sustainable denim maker.','jeans'],
  ['Doctor','Virtual Doctor','#1d5fbf','Ministry of Health UAE, 2020','Video and audio calls for booked appointments, using Cisco Jabber.','video'],
  ['Pillway','Pillway','#a3206a','2019 to 2020','A Canadian pharmacy app with medication reminders and refills.','pill'],
  ['Cloudamart','Cloudamart','#0c6b45','2019 to 2020','Shops, groceries, pharmacy, food and rides, with separate agent and vendor apps.','cart'],
@@ -31,7 +35,7 @@ const app=$('app'),scr=$('screen');let from=null,timer;
    Starts when the phone is in view, and is skipped when coming back from another page of the site. */
 const nav=performance.getEntriesByType('navigation')[0],back=nav&&nav.type!=='reload'&&document.referrer.startsWith(location.origin+'/')&&!window.PREVIEW;
 if(!calm&&!back){
- [...$('grid').children].forEach((b,i)=>{const c=i%4-1.5,r=(i>>2)-1;b.style.setProperty('--x',c*130+'px');b.style.setProperty('--y',r*170+(r?0:-40)+'px');b.style.setProperty('--r',c*14+'deg');b.style.setProperty('--d',(200+(Math.abs(c)+Math.abs(r))*110+i*28)+'ms')});
+ [...$('grid').children].forEach((b,i)=>{const c=i%4-1.5,r=(i>>2)-1.5;b.style.setProperty('--x',c*130+'px');b.style.setProperty('--y',r*150+'px');b.style.setProperty('--r',c*14+'deg');b.style.setProperty('--d',(200+(Math.abs(c)+Math.abs(r))*110+i*28)+'ms')});
  [...$('dock').children].forEach((b,i)=>b.style.setProperty('--d',(1050+i*80)+'ms'));
  scr.classList.add('wait');
  const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){scr.classList.replace('wait','fly');io.disconnect()}},{threshold:.3});io.observe(scr);

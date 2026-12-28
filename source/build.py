@@ -13,6 +13,10 @@ P = dict(
  signal=f'<path {L} d="M12 21v-9M8 21h8"/><path {L} d="M8.5 8.5a5 5 0 0 1 7 0"/><path {L} d="M5.5 5.5a9 9 0 0 1 13 0"/><circle {L} cx="12" cy="11" r="1"/>',
  shield=f'<path {L} d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path {L} d="M9 12l2 2 4-4"/>',
  gem=f'<path {L} d="M7 4h10l4 6-9 11L3 10z"/><path {L} d="M3 10h18M9 10l3 11 3-11-3-6z"/>',
+ lamb=f'<path {L} d="M7 15.5a3 3 0 0 1-1-5.700 3.500 3.500 0 0 1 5-3.300 3.500 3.500 0 0 1 5.700 1.700A3.700 3.700 0 0 1 15.500 15.500z"/><path {L} d="M8.500 15.500V20M14 15.500V20"/><path {L} fill="currentColor" d="M16.800 8.600c2.200-1.500 5 .1 4.700 2.400-.3 1.900-2.600 2.700-4.500 1.800z"/>',
+ truck=f'<path {L} d="M2 6h12v10H2z"/><path {L} d="M14 9.500h4l4 3.500v3h-8"/><circle {L} cx="7" cy="18" r="2"/><circle {L} cx="17.500" cy="18" r="2"/>',
+ power=f'<rect {L} x="6" y="2" width="12" height="20" rx="3"/><path {L} d="M13 6.500L9 12.500h6L11 18"/>',
+ jeans='<path d="M7 3h10l1.500 18h-4.500l-2-11-2 11H5.500zM7 6.500h10"/>',
  video='<rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3v8l-6-3M9 9v6M6 12h6"/>',
  pill='<rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/>',
  cart='<path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
@@ -58,6 +62,9 @@ page('index', 'Nouman Gul Junejo, iOS and web developer', 'Nouman Gul Junejo bui
 apps = [
  ('DHA', 'Dubai Health Authority’s app, revamped', '2023 to 2024', 'health', 'app-dha'),
  ('Thahabi', 'Gold and jewellery marketplace', '2024 to today', 'shop', 'app-thahabi'),
+ ('Zabehaty', 'Fresh meat and livestock, delivered', '2026', 'shop', 'app-zabehaty'),
+ ('Cargoo', 'Book a vehicle and track a delivery', '2026', 'travel', 'app-cargoo'),
+ ('iPowerUp', 'Runs a solar charging phone case over Bluetooth', '2026', 'tools', 'app-ipowerup'),
  ('My TRA', 'UAE telecom services in Arabic and English', '2021 to 2023', 'gov', 'app-my-tra'),
  ('COVID-19 UAE', 'Bluetooth contact tracing for the Ministry of Health', '2021 to 2023', 'health', 'app-covid-19-uae'),
  ('UAE TRA', 'Complaints, spam blocking, coverage reports and device checks', '2021 to 2023', 'gov'),
@@ -91,7 +98,7 @@ apps = [
  ('iDialer', 'Custom dial pads', '', 'tools'),
  ('Infi Quotes', 'Quotations from great thinkers', '', 'tools'),
  ('Universal VR Player', '360 degree video', '', 'tools')]
-cats = [('all', 'All'), ('health', 'Health'), ('gov', 'Government'), ('shop', 'Shopping'), ('social', 'Events and social'), ('travel', 'Travel'), ('pets', 'Pets'), ('learn', 'Learning'), ('tools', 'Tools')]
+cats = [('all', 'All'), ('health', 'Health'), ('gov', 'Government'), ('shop', 'Shopping'), ('social', 'Events and social'), ('travel', 'Travel and delivery'), ('pets', 'Pets'), ('learn', 'Learning'), ('tools', 'Tools')]
 rows = ''.join(f'<li data-c="{a[3]}"><h2>' + (f'<a href="{a[4]}.html">{a[0]}</a>' if len(a) > 4 else a[0]) + f'</h2><p>{a[1]}</p><p class="y">{a[2]}</p></li>' for a in apps)
 btns = ''.join(f'<button type="button" data-f="{a}" aria-pressed="{"true" if a == "all" else "false"}">{b}</button>' for a, b in cats)
 page('apps', 'iPhone apps by Nouman Gul Junejo', 'Apps by iOS developer Nouman Gul Junejo: DHA, My TRA, COVID-19 UAE, Thahabi and many more, sorted by subject.', 'pink', f'''<div class="open"><div class="in"><h1>Apps people count on</h1><p class="lead">Some of these I led, and some I shipped as part of a team. The underlined ones have their own page.</p></div></div>
@@ -121,7 +128,19 @@ page('app-covid-19-uae', 'COVID-19 UAE app, a project by Nouman Gul Junejo', 'CO
 page('app-thahabi', 'Thahabi app, a project by Nouman Gul Junejo', 'Thahabi, a gold and jewellery marketplace for iPhone, led on iOS by Nouman Gul Junejo.', 'gold',
  case('Thahabi', 'A marketplace for buying and selling gold and jewellery, with secure payments and delivery.', glyph('gem'),
  [('My role', 'Lead iOS developer'), ('When', 'Sep 2024 to today'), ('Company', 'Oasis Livestock, Abu Dhabi'), ('Where to find it', f'<a href="{TH}">App Store</a>')],
- 'What I do', ['Lead feature design and delivery in an Agile team.', 'Run code reviews and mentor junior developers.', 'Work with QA on fixes.', 'Tune performance and memory use.'], '', nxt('web-jadeed-dawaa', 'Jadeed Dawaa', '#4b1022')), 'apps')
+ 'What I do', ['Lead feature design and delivery in an Agile team.', 'Run code reviews and mentor junior developers.', 'Work with QA on fixes.', 'Tune performance and memory use.'], '', nxt('app-zabehaty', 'Zabehaty', '#1d6b3a')), 'apps')
+page('app-zabehaty', 'Zabehaty app, a project by Nouman Gul Junejo', 'Zabehaty, an iPhone app for ordering fresh meat and livestock, worked on by Nouman Gul Junejo at Oasis Livestock.', 'farm',
+ case('Zabehaty', 'Order fresh meat and livestock, choose the cut, and have it delivered.', glyph('lamb'),
+ [('Company', 'Oasis Livestock, Abu Dhabi'), ('Built with', 'Swift, UIKit'), ('Languages', 'English and Arabic'), ('Where to find it', '<a href="https://apps.apple.com/app/id1227769641">App Store</a>')],
+ 'What’s in the app', ['Shop by category, search, save favourites and follow orders.', 'Cart and checkout, with card payments through PayTabs.', 'Sign in with Apple or Google, or with a one-time code.', 'Each feature lives in its own Swift package, so teams can change one without touching the rest.', 'Speed, memory and launch time checked with Xcode Instruments.'], '', nxt('app-cargoo', 'Cargoo', '#123a7a')), 'apps')
+page('app-cargoo', 'Cargoo app, a project by Nouman Gul Junejo', 'Cargoo, an iPhone app for booking cargo deliveries and tracking them, worked on by Nouman Gul Junejo.', 'cargo',
+ case('Cargoo', 'Book a vehicle, send your goods and follow them to the door.', glyph('truck'),
+ [('Type', 'Cargo booking for customers'), ('Built with', 'Swift, UIKit'), ('Languages', 'English, Arabic, Persian, Pashto and Urdu'), ('Maps', 'Google Maps and Places')],
+ 'What’s in the app', ['A step-by-step booking: vehicle, pickup and drop-off on a map, items, then payment.', 'Pay online or in cash on delivery.', 'A shipment card on the home screen with five steps, from pending to delivered.', 'Order details that refresh by themselves when the status changes.', 'A half-finished booking can be saved and picked up later.', 'Sign in by phone, email, Google, Facebook, Apple or Face ID.'], '', nxt('app-ipowerup', 'iPowerUp', '#260a20')), 'apps')
+page('app-ipowerup', 'iPowerUp app, a project by Nouman Gul Junejo', 'The iPhone app for the iPowerUp solar charging case, connected over Bluetooth, worked on by Nouman Gul Junejo.', 'solar',
+ case('iPowerUp', 'The app for a phone case that charges from the sun.', glyph('power'),
+ [('Type', 'Companion app for a device'), ('Built with', 'Swift, UIKit'), ('Connection', 'Bluetooth Low Energy'), ('Accounts', 'Firebase')],
+ 'What’s in the app', ['Finds the case over Bluetooth and keeps the two in sync.', 'Shows battery level, temperature and solar current.', 'Turns phone charging on and off with a slider.', 'Keeps a history of solar, USB and phone charging.', 'Updates the software inside the case.'], '', nxt('web-jadeed-dawaa', 'Jadeed Dawaa', '#4b1022')), 'apps')
 
 # ---------- Websites
 page('websites', 'Websites by Nouman Gul Junejo', 'Online stores by Nouman Gul Junejo: Jadeed Dawaa and ASLI Herbals, both built with Next.js and their own admin panels.', 'wine', f'''<div class="open"><div class="in"><h1>Stores their owners control</h1><p class="lead">Two live stores in Pakistan. Each has its own admin panel, so the owner can change almost anything without a developer.</p></div></div>
@@ -152,7 +171,7 @@ page('web-asli-herbals', 'ASLI Herbals store, a project by Nouman Gul Junejo', '
 # ---------- Services
 def serv(t, l, items, href, b): return f'<article class="serv two"><h2>{t}</h2><div><p class="lead">{l}</p><ul>{"".join(f"<li>{i}</li>" for i in items)}</ul><a class="btn" href="{href}.html">{b}</a></div></article>'
 page('services', 'Services by Nouman Gul Junejo: iOS apps, websites, tech lead', 'Hire Nouman Gul Junejo for iPhone apps, online stores and websites, or senior and lead iOS roles.', 'sun', '<div class="open"><div class="in"><h1>What I can build for you</h1><p class="lead">Pick the one that sounds like you.</p></div></div><section style="padding-top:0"><div class="in">' +
- serv('iPhone apps', 'For an idea that needs a first version, or an app that needs saving.', ['New apps in Swift, SwiftUI and UIKit', 'Moving Objective-C code to Swift', 'Video, voice and chat with Twilio, Agora or Socket.IO', 'Crash fixing, performance and memory work', 'Apps in English and Arabic', 'App Store release'], 'apps', 'See my apps') +
+ serv('iPhone apps', 'For an idea that needs a first version, or an app that needs saving.', ['New apps in Swift, SwiftUI and UIKit', 'Moving Objective-C code to Swift', 'Video, voice and chat with Twilio, Agora or Socket.IO', 'Crash fixing, performance and memory work', 'Apps that work with Bluetooth devices', 'Apps in English, Arabic and Urdu', 'App Store release'], 'apps', 'See my apps') +
  serv('Websites and online stores', 'For a business that wants to take orders and stay in control of its own site.', ['Shop, product pages, cart and checkout', 'Cash on delivery, JazzCash, Easypaisa and bank transfer', 'An admin panel for products, orders, prices and texts', 'English and Urdu, with room for more languages', 'WhatsApp contact and order tracking', 'Search titles and descriptions for every page'], 'websites', 'See my websites') +
  serv('Senior and lead roles', 'For a team that needs an iOS lead who still writes code.', ['Clean Architecture, MVVM and VIPER', 'Code reviews and mentoring', 'CI/CD pipelines and unit testing', 'Working with backend, QA and DevOps'], 'about', 'See my experience') + '</div></section>', 'services')
 
